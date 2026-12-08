@@ -10,6 +10,7 @@ import { SPELL, highlight, toRoman } from "./spell";
 import { DownloadMenu } from "./DownloadMenu";
 import { CircleScene } from "./CircleScene";
 import { TonguesScene } from "./TonguesScene";
+import { TowerScene } from "./TowerScene";
 import { clamp01, conjure, inOut, lerp, prefersReducedMotion, ramp } from "./motion";
 
 const REPO_URL = "https://github.com/FranciscoJBrito/WizardJS";
@@ -274,11 +275,12 @@ export default function Grimoire() {
 
       <CircleScene />
       <TonguesScene />
+      <TowerScene />
 
       <section className={s.after}>
-        <p className={s.eyebrow}>Chapter IV</p>
-        <h2>The isolated tower</h2>
-        <p>Prototype ends here. Next scenes: offline, three realms, open source.</p>
+        <p className={s.eyebrow}>Chapter V</p>
+        <h2>The three realms</h2>
+        <p>Prototype ends here. Next scenes: three realms, open source.</p>
       </section>
     </div>
   );
