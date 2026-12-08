@@ -68,7 +68,8 @@ export function TonguesScene() {
     const reduced = prefersReducedMotion();
 
     const render = (p: number) => {
-      if (reduced) p = p < 0.5 ? 0.6 : 1;
+      // Still frames: TypeScript with its types lit, then the translation
+      if (reduced) p = p < 0.5 ? 0.58 : 1;
 
       const rise = inOut(ramp(p, 0.08, 0.26));
       const translate = ramp(p, 0.58, 0.8);

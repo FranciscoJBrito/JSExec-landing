@@ -67,7 +67,8 @@ export function GuildScene() {
     const reduced = prefersReducedMotion();
 
     const render = (p: number) => {
-      if (reduced) p = p < 0.4 ? 0.4 : 1;
+      // Still frames: the charter fully signed, then sealed
+      if (reduced) p = p < 0.4 ? 0.66 : 1;
 
       const titleOut = ramp(p, 0.14, 0.22);
       el.title.style.opacity = String(1 - titleOut);
