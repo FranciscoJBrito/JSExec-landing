@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<!--
+  Source of public/og-image.png (the social sharing card).
+  To regenerate: open this file in a browser at exactly 1200 × 630 and save a screenshot as public/og-image.png.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=IM+Fell+English:ital@0;1&family=UnifrakturMaguntia&display=block"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+
+      body {
+        position: relative;
+        background:
+          radial-gradient(ellipse at 76% 50%, rgba(246, 214, 120, 0.1) 0%, transparent 45%),
+          radial-gradient(ellipse at 30% 40%, #15110c 0%, #07060a 75%);
+        color: #efe4cc;
+      }
+
+      #stars {
+        position: absolute;
+        inset: 0;
+      }
+
+      .copy {
+        position: absolute;
+        top: 92px;
+        left: 84px;
+        width: 680px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #d9b25f;
+        font-family: "Cinzel", serif;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: 0.22em;
+      }
+
+      .brand svg {
+        width: 44px;
+        color: #d9b25f;
+      }
+
+      h1 {
+        margin-top: 44px;
+        font-family: "IM Fell English", serif;
+        font-size: 84px;
+        font-weight: 400;
+        line-height: 1.04;
+      }
+
+      h1 em {
+        color: #f6d678;
+        font-family: "UnifrakturMaguntia", serif;
+        font-style: normal;
+        text-shadow: 0 0 30px rgba(246, 214, 120, 0.35);
+      }
+
+      .lede {
+        margin-top: 26px;
+        color: #cdbf9f;
+        font-family: "IM Fell English", serif;
+        font-size: 30px;
+        font-style: italic;
+      }
+
+      .realms {
+        position: absolute;
+        bottom: 64px;
+        left: 84px;
+        color: #a8884a;
+        font-family: "Cinzel", serif;
+        font-size: 17px;
+        font-weight: 500;
+        letter-spacing: 0.28em;
+      }
+
+      .sigil {
+        position: absolute;
+        top: 50%;
+        left: 912px;
+        width: 470px;
+        height: 470px;
+        transform: translate(-50%, -50%);
+        color: #d9b25f;
+      }
+    </style>
+  </head>
+  <body>
+    <svg id="stars" viewBox="0 0 1200 630"></svg>
+
+    <div class="copy">
+      <div class="brand">
+        <svg viewBox="-50 -56 100 92" fill="currentColor">
+          <path d="M -24 24 C -17 4 -13 -14 -6 -28 C 0 -40 10 -48 22 -50 C 30 -51 38 -46 46 -42 C 38 -43 30 -45 24 -41 C 15 -34 9 -20 12 -6 C 14 6 19 15 24 23 C 10 29 -10 29 -24 24 Z" />
+          <ellipse cx="0" cy="28" rx="46" ry="8" />
+          <path d="M -36 -41 Q -36 -32 -27 -32 Q -36 -32 -36 -23 Q -36 -32 -45 -32 Q -36 -32 -36 -41 Z" />
+        </svg>
+        WIZARDJS
+      </div>
+      <h1>Write the <em>Spell</em>,<br />watch the <em>Magic</em></h1>
+      <p class="lede">A JavaScript &amp; TypeScript playground for your desktop.</p>
+    </div>
+
+    <p class="realms">OPEN SOURCE · MACOS · WINDOWS · LINUX</p>
+
+    <svg class="sigil" viewBox="-250 -250 500 500" fill="none" stroke="currentColor">
+      <circle r="236" stroke-width="1.4" />
+      <circle r="226" stroke-width="0.6" opacity="0.6" />
+      <g id="ticks" stroke-width="1"></g>
+      <circle r="168" stroke-width="1" opacity="0.8" />
+      <path id="star" stroke-width="1" opacity="0.7" />
+      <circle r="96" stroke-width="1.2" />
+      <g transform="translate(0 6) scale(1.15)" fill="currentColor" stroke="none">
+        <path d="M -24 24 C -17 4 -13 -14 -6 -28 C 0 -40 10 -48 22 -50 C 30 -51 38 -46 46 -42 C 38 -43 30 -45 24 -41 C 15 -34 9 -20 12 -6 C 14 6 19 15 24 23 C 10 29 -10 29 -24 24 Z" />
+        <ellipse cx="0" cy="28" rx="46" ry="8" />
+        <path d="M -36 -41 Q -36 -32 -27 -32 Q -36 -32 -36 -23 Q -36 -32 -45 -32 Q -36 -32 -36 -41 Z" />
+      </g>
+      <text font-family="Cinzel" font-size="13" letter-spacing="5" fill="currentColor" stroke="none" opacity="0.85">
+        <textPath href="#ring" startOffset="0">CONST · LET · FUNCTION · RETURN · ASYNC · AWAIT · CLASS · IMPORT · EXPORT · YIELD · TYPEOF · THIS · NEW ·</textPath>
+      </text>
+      <path id="ring" d="M 0 -200 A 200 200 0 1 1 0 200 A 200 200 0 1 1 0 -200" stroke="none" />
+    </svg>
+
+    <script>
+      // Seeded so the card looks the same every time it's rendered
+      let seed = 2024;
+      const rand = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+      const ns = "http://www.w3.org/2000/svg";
+
+      const stars = document.getElementById("stars");
+      for (let i = 0; i < 110; i++) {
+        const star = document.createElementNS(ns, "circle");
+        star.setAttribute("cx", rand() * 1200);
+        star.setAttribute("cy", rand() * 630);
+        star.setAttribute("r", 0.4 + rand() * 1.2);
+        star.setAttribute("fill", "#efe4cc");
+        star.setAttribute("opacity", 0.2 + rand() * 0.6);
+        stars.append(star);
+      }
+
+      const ticks = document.getElementById("ticks");
+      for (let i = 0; i < 72; i++) {
+        const angle = (i / 72) * Math.PI * 2;
+        const inner = i % 6 === 0 ? 212 : 219;
+        const tick = document.createElementNS(ns, "line");
+        tick.setAttribute("x1", Math.cos(angle) * inner);
+        tick.setAttribute("y1", Math.sin(angle) * inner);
+        tick.setAttribute("x2", Math.cos(angle) * 226);
+        tick.setAttribute("y2", Math.sin(angle) * 226);
+        ticks.append(tick);
+      }
+
+      // Seven-pointed star between the inner rings
+      const points = Array.from({ length: 7 }, (_, i) => {
+        const angle = -Math.PI / 2 + ((i * 3) % 7) * ((Math.PI * 2) / 7);
+        return `${Math.cos(angle) * 168} ${Math.sin(angle) * 168}`;
+      });
+      document.getElementById("star").setAttribute("d", `M ${points.join(" L ")} Z`);
+    </script>
+  </body>
+</html>
