@@ -1,0 +1,226 @@
+.scene {
+  position: relative;
+  height: 400vh;
+}
+
+.stage {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
+  background: radial-gradient(ellipse at 50% 40%, #15100c 0%, var(--void) 70%);
+}
+
+.title {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.eyebrow {
+  margin-bottom: 14px;
+  color: var(--gold-dim);
+  font-family: var(--font-cinzel), serif;
+  font-size: 12px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+}
+
+.title h2 {
+  color: #efe4cc;
+  font-family: var(--font-fell), serif;
+  font-size: clamp(34px, 5.4vw, 76px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+/* The hall of banners */
+
+.hall {
+  --bw: min(230px, 27vw, 30svh);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+
+.rod {
+  position: relative;
+  width: calc(var(--bw) * 3 + 120px);
+  max-width: 96vw;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to right, transparent, var(--gold) 6%, var(--gold-bright) 50%, var(--gold) 94%, transparent);
+  box-shadow: 0 0 10px rgba(246, 214, 120, 0.4);
+  opacity: 0;
+}
+
+.rod::before,
+.rod::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  transform: translateY(-50%);
+}
+
+.rod::before {
+  left: 3%;
+}
+
+.rod::after {
+  right: 3%;
+}
+
+.banners {
+  display: flex;
+  gap: min(48px, 4vw);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.banner {
+  position: relative;
+  width: var(--bw);
+  aspect-ratio: 200 / 340;
+  transform-origin: 50% 0;
+  opacity: 0;
+}
+
+.cloth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 24px 34px rgba(0, 0, 0, 0.7));
+}
+
+.cloth path {
+  fill: #1c1410;
+  stroke: var(--gold);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+
+.cloth path:first-child {
+  fill: #20160f;
+}
+
+.cloth .trim {
+  fill: none;
+  stroke: rgba(217, 178, 95, 0.4);
+  stroke-width: 1;
+}
+
+.content {
+  position: absolute;
+  inset: 0 0 18%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10%;
+  text-align: center;
+  opacity: 0;
+}
+
+.emblem {
+  --lit: 0;
+  display: grid;
+  place-items: center;
+  width: calc(var(--bw) * 0.36);
+  height: calc(var(--bw) * 0.36);
+  margin-bottom: calc(var(--bw) * 0.08);
+  border: 1px solid rgba(217, 178, 95, 0.5);
+  border-radius: 50%;
+  color: var(--gold);
+  box-shadow: 0 0 calc(30px * var(--lit)) rgba(246, 214, 120, calc(0.45 * var(--lit))), inset 0 0 calc(18px * var(--lit)) rgba(246, 214, 120, calc(0.3 * var(--lit)));
+  filter: drop-shadow(0 0 calc(8px * var(--lit)) rgba(246, 214, 120, 0.9));
+}
+
+.emblem svg {
+  width: 46%;
+  height: 46%;
+}
+
+.content h3 {
+  margin-bottom: calc(var(--bw) * 0.05);
+  color: #efe4cc;
+  font-family: var(--font-fell), serif;
+  font-size: calc(var(--bw) * 0.13);
+  font-weight: 400;
+}
+
+.content p {
+  color: var(--gold-dim);
+  font-family: var(--font-cinzel), serif;
+  font-size: max(8px, calc(var(--bw) * 0.052));
+  letter-spacing: 0.08em;
+  line-height: 1.7;
+  text-transform: uppercase;
+}
+
+/* The download, at the end of the journey */
+
+.claim {
+  position: absolute;
+  bottom: clamp(36px, 9svh, 96px);
+  left: 50%;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  width: max-content;
+  max-width: 92vw;
+  translate: -50% 0;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.claimTitle {
+  color: #efe4cc;
+  font-family: var(--font-fell), serif;
+  font-size: clamp(22px, 2.6vw, 34px);
+  font-style: italic;
+}
+
+.claimNote {
+  color: var(--gold-dim);
+  font-family: var(--font-cinzel), serif;
+  font-size: 10.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.caption {
+  position: absolute;
+  bottom: clamp(18px, 5vh, 48px);
+  left: 50%;
+  width: max-content;
+  max-width: 90vw;
+  transform: translateX(-50%);
+  color: #efe4cc;
+  font-family: var(--font-fell), serif;
+  font-size: clamp(17px, 2vw, 26px);
+  font-style: italic;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.9);
+  opacity: 0;
+}

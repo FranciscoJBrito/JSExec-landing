@@ -9,7 +9,7 @@ const REPO = "FranciscoJBrito/WizardJS";
 const RELEASES_URL = `https://github.com/${REPO}/releases`;
 const LATEST_URL = `${RELEASES_URL}/latest`;
 
-type OS = "windows" | "macos" | "linux";
+export type OS = "windows" | "macos" | "linux";
 
 type Edition = {
   id: string;
@@ -61,7 +61,8 @@ function detectOS(): OS | null {
   return null;
 }
 
-function RealmIcon({ os }: { os: OS }) {
+/** Monochrome emblem for each realm (operating system). */
+export function RealmIcon({ os }: { os: OS }) {
   if (os === "windows") {
     return (
       <svg className={s.realmIcon} viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
