@@ -9,11 +9,10 @@ import { CoverSigil, Corner, HatMark, StarChart } from "./engravings";
 import { SPELL, highlight, toRoman } from "./spell";
 import { DownloadMenu } from "./DownloadMenu";
 import { CircleScene } from "./CircleScene";
-import { clamp01, inOut, lerp, prefersReducedMotion, ramp } from "./motion";
+import { TonguesScene } from "./TonguesScene";
+import { clamp01, conjure, inOut, lerp, prefersReducedMotion, ramp } from "./motion";
 
 const REPO_URL = "https://github.com/FranciscoJBrito/WizardJS";
-const RUNES = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
-
 
 // Where each line starts and ends within the whole snippet, as a 0..1 fraction of its characters
 const TOTAL_CHARS = SPELL.reduce((sum, line) => sum + line.code.length + 1, 0);
@@ -22,15 +21,6 @@ const LINE_SPANS = SPELL.reduce<{ start: number; end: number }[]>((spans, line) 
   spans.push({ start, end: start + (line.code.length + 1) / TOTAL_CHARS });
   return spans;
 }, []);
-
-/** Reveals an output: unresolved characters show as shifting runes. */
-function conjure(text: string, q: number): string {
-  if (q <= 0) return "";
-  if (q >= 1) return text;
-  const resolved = Math.floor(q * text.length);
-  const tick = Math.floor(q * 30);
-  return [...text].map((ch, i) => (i < resolved || ch === " " ? ch : RUNES[(i * 7 + tick) % RUNES.length])).join("");
-}
 
 export default function Grimoire() {
   const sceneRef = useRef<HTMLElement>(null);
@@ -283,11 +273,12 @@ export default function Grimoire() {
       </section>
 
       <CircleScene />
+      <TonguesScene />
 
       <section className={s.after}>
-        <p className={s.eyebrow}>Chapter III</p>
-        <h2>The ancient tongues</h2>
-        <p>Prototype ends here. Next scenes: TypeScript, offline, three realms, open source.</p>
+        <p className={s.eyebrow}>Chapter IV</p>
+        <h2>The isolated tower</h2>
+        <p>Prototype ends here. Next scenes: offline, three realms, open source.</p>
       </section>
     </div>
   );

@@ -24,3 +24,14 @@ export function trackSection(section: HTMLElement, render: (p: number) => void):
   gsap.ticker.add(tick);
   return () => gsap.ticker.remove(tick);
 }
+
+export const RUNES = "ᚠᚢᚦᚨᚱᚲᚷᚹᚺᚾᛁᛃᛇᛈᛉᛊᛏᛒᛖᛗᛚᛜᛞᛟ";
+
+/** Reveals text as `q` goes 0..1: unresolved characters show as shifting runes. */
+export function conjure(text: string, q: number): string {
+  if (q <= 0) return "";
+  if (q >= 1) return text;
+  const resolved = Math.floor(q * text.length);
+  const tick = Math.floor(q * 30);
+  return [...text].map((ch, i) => (i < resolved || ch === " " ? ch : RUNES[(i * 7 + tick) % RUNES.length])).join("");
+}
